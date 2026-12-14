@@ -43,14 +43,29 @@ Experienced developers check these things out of habit. Newer developers often d
 
 You need [Claude Code](https://claude.com/claude-code).
 
-1. Copy the three folders in `skills/` (keep them together: two of them read `arch-review/patterns.md`) into your project's `.claude/skills/` folder, or into `~/.claude/skills/` to use them in every project.
-2. Copy [`templates/CLAUDE-snippet.md`](templates/CLAUDE-snippet.md) into your project's `CLAUDE.md` and fill in your build and test command.
-3. Copy [`templates/decisions.md`](templates/decisions.md) to `docs/decisions.md` in your project.
-4. If there's a file in `stacks/` for the technology you build on, copy it into your project (for example into
-   `docs/`) and put its path in the "Stack notes" line of your `CLAUDE.md`.
-5. Restart Claude Code. Type `/plan-check`, `/release-review` or `/arch-review` in its chat box.
+**Option 1: as a plugin (easiest).** In Claude Code's chat box, type:
 
-The skills use Claude Code's built-in `/simplify`, `/code-review` and `/security-review` where they exist, and fall back to their own instructions where they don't.
+```
+/plugin marketplace add funtasktick/senior-dev-habits
+/plugin install senior-dev-habits@senior-dev-habits
+```
+
+Then type `/reload-plugins` or start a new session. The skills are named
+`/senior-dev-habits:plan-check`, `/senior-dev-habits:release-review` and `/senior-dev-habits:arch-review`.
+
+**Option 2: copy the files.** Copy the three folders in `skills/` (keep them together: two of them read
+`arch-review/patterns.md`) into your project's `.claude/skills/` folder, or into `~/.claude/skills/` for every
+project. The skills are then named `/plan-check`, `/release-review` and `/arch-review`.
+
+**Then, in each project (either option):**
+1. Copy [`templates/CLAUDE-snippet.md`](templates/CLAUDE-snippet.md) into your project's `CLAUDE.md` and fill in
+   your build and test command.
+2. Copy [`templates/decisions.md`](templates/decisions.md) to `docs/decisions.md` in your project.
+3. If there's a file in `stacks/` for the technology you build on, copy it into your project (for example into
+   `docs/`) and put its path in the "Stack notes" line of your `CLAUDE.md`.
+
+The skills use Claude Code's built-in `/simplify`, `/code-review` and `/security-review` where they exist, and fall
+back to their own instructions where they don't.
 
 ## Honest limits
 

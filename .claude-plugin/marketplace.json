@@ -1,0 +1,12 @@
+{
+  "name": "senior-dev-habits",
+  "description": "Review and planning habits of experienced developers, as Claude Code skills.",
+  "owner": { "name": "funtasktick", "url": "https://github.com/funtasktick" },
+  "plugins": [
+    {
+      "name": "senior-dev-habits",
+      "source": "./",
+      "description": "Plan check, whole-code-base release review and adversarial architecture review."
+    }
+  ]
+}

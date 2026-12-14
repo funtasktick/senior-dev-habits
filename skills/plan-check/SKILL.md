@@ -21,7 +21,7 @@ Run this on a plan **before any code is written**. The goal is to catch what nob
 | 6 | **Tests:** how is it tested, and can a rule become an automatic check? | Unit tests, golden/snapshot tests for anything users rely on staying the same, a CI check for anything that could come back. |
 | 7 | **Devil's advocate:** the three strongest reasons this design is wrong. | Argue against the plan honestly, then answer each point or change the plan. |
 
-3. Check the plan against the seven patterns in `../arch-review/patterns.md` (silent failure, unowned background work,
+3. Check the plan against the seven patterns in `${CLAUDE_PLUGIN_ROOT}/skills/arch-review/patterns.md` (installed as a plugin) or `../arch-review/patterns.md` (copied by hand) (silent failure, unowned background work,
    unprotected promises to users, unversioned stored data, logic in UI, copy-paste structure, time read once). Flag
    any the plan would add.
 4. Output: the table filled in, a short list of changes to the plan, and any new entry for `docs/decisions.md`.

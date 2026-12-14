@@ -42,7 +42,7 @@ method written into its prompt.
   higher. Give each agent the project's attack surface: what input comes from outside, what's public, what data is
   sensitive.
 
-Every slice reviewer also gets the seven patterns in `../arch-review/patterns.md` and reports any **new** instance.
+Every slice reviewer also gets the seven patterns in `${CLAUDE_PLUGIN_ROOT}/skills/arch-review/patterns.md` (installed as a plugin) or `../arch-review/patterns.md` (copied by hand) and reports any **new** instance.
 Known instances already on the project's backlog are not new findings.
 
 ## 3. Ratchets: must only get better
