@@ -45,6 +45,20 @@ method written into its prompt.
 Every slice reviewer also gets the seven patterns in `${CLAUDE_PLUGIN_ROOT}/skills/arch-review/patterns.md` (installed as a plugin) or `../arch-review/patterns.md` (copied by hand) and reports any **new** instance.
 Known instances already on the project's backlog are not new findings.
 
+## 2b. Security checks for the whole project (once, not per slice)
+The slice reviews read code. These look at what surrounds it. Follow the ground rules in
+`${CLAUDE_PLUGIN_ROOT}/skills/arch-review/security-questions.md` (installed as a plugin) or `../arch-review/security-questions.md` (copied by hand): own project only, stop at the
+fix, never print a secret.
+- **Dependencies (question 1):** run the project's known-problems scan. List packages added since the last release and
+  what each is for.
+- **Build pipeline (question 2):** read the CI and release files. Look for third-party steps that aren't pinned, wide
+  permissions, and secrets that outside pull requests can reach.
+- **AI setup (question 3):** list changes since the last release to `CLAUDE.md`, skills, plugins and AI tool permissions.
+- **Leaked keys (question 4):** scan the files **and** the git history with a tool that hides the values. A key that was
+  exposed must be replaced by the user; deleting it isn't enough.
+
+If a tool isn't installed, or a check is blocked, report it as "not covered". Don't install anything without asking.
+
 ## 3. Ratchets: must only get better
 - Baselines in ratchet checks are never raised to make a build pass. Lower them when code improves.
 - Golden or snapshot tests that pin something users rely on are not updated unless the user agreed to the change and

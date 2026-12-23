@@ -20,6 +20,7 @@ Experienced developers check these things out of habit. Newer developers often d
 | [`release-review`](skills/release-review/SKILL.md) skill | Reviews the **whole** code base, not just the latest change, then fixes what it finds and runs your checks. | Before every release. |
 | [`arch-review`](skills/arch-review/SKILL.md) skill | A tough, skeptical review of the design: structure, data safety, security, privacy and law, accessibility, platform rules. It counts problems so you can see the trend. | Every 2-3 releases, or before a big change. |
 | [`patterns.md`](skills/arch-review/patterns.md) | Seven problems that creep into code written quickly with AI: how to spot each one, why it hurts, and an automatic check that stops it coming back. | Reference for the skills, and for you. |
+| [`security-questions.md`](skills/arch-review/security-questions.md) | Eight plain-language security questions for small projects, including risky packages, leaked keys and hidden instructions aimed at your AI. Based on MITRE ATT&CK®, a public catalogue of what real attackers do. | Reference for the skills, and for you. |
 | [`templates/`](templates/) | A `decisions.md` log and a CLAUDE.md snippet to set up the habits in a project. | Once per project. |
 | [`stacks/`](stacks/) | Extra checks for specific platforms: Android, and web apps on Firebase. | Add the one for your stack. |
 
@@ -54,7 +55,7 @@ Then type `/reload-plugins` or start a new session. The skills are named
 `/senior-dev-habits:plan-check`, `/senior-dev-habits:release-review` and `/senior-dev-habits:arch-review`.
 
 **Option 2: copy the files.** Copy the three folders in `skills/` (keep them together: two of them read
-`arch-review/patterns.md`) into your project's `.claude/skills/` folder, or into `~/.claude/skills/` for every
+files in `arch-review/`) into your project's `.claude/skills/` folder, or into `~/.claude/skills/` for every
 project. The skills are then named `/plan-check`, `/release-review` and `/arch-review`.
 
 **Then, in each project (either option):**
@@ -71,6 +72,7 @@ back to their own instructions where they don't.
 
 - This came out of one real project, a mobile app built by one person with AI. It has not been tested widely yet.
 - Reviews by an AI catch a lot, but not everything. Before anything high-stakes (payments, health data, children's data), pay an experienced human to review it.
+- The security questions are a starting point, not a security test. They only read your own project, never probe live systems, and can't prove it's safe. Claude's safeguards may occasionally block a security check; the skills then report it as "not covered".
 - Whole-code-base reviews use a lot of your Claude usage allowance. That's why `release-review` runs once per release, not on every change.
 
 ## Contributing
@@ -80,3 +82,7 @@ Ideas, new stack files and better checks are welcome. Please open an issue first
 ## License
 
 [MIT](LICENSE)
+
+MITRE ATT&CK® and ATT&CK® are registered trademarks of The MITRE Corporation. This project isn't affiliated with or
+endorsed by MITRE. Technique names and IDs are used under MITRE's terms; see the notice in
+[`security-questions.md`](skills/arch-review/security-questions.md#credit-and-licence).

@@ -1,6 +1,6 @@
 {
   "name": "senior-dev-habits",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Checks an experienced developer does without being asked: a plan check, a whole-code-base release review and a tough architecture review, for people who build software with AI.",
   "author": { "name": "funtasktick", "url": "https://github.com/funtasktick" },
   "homepage": "https://github.com/funtasktick/senior-dev-habits",

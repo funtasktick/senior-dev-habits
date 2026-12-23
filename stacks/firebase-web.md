@@ -21,6 +21,18 @@ are the only thing between the internet and your data.** Checks in the browser d
   Manager (declare them with `defineSecret`), never in client code or committed `.env` files.
 - Consider App Check to make abuse of your backend from scripts harder.
 
+## Security questions on Firebase
+These go with [`security-questions.md`](https://github.com/funtasktick/senior-dev-habits/blob/main/skills/arch-review/security-questions.md).
+- **Stolen login (question 6):** turn on two-step sign-in for every Google account that can open the Firebase console,
+  and remove people and service accounts that no longer need access. Set admin rights with custom claims from the
+  server, never from a document users can edit.
+- **Stored data (question 7):** the rules tests above are the proof. Without them, the honest answer is "gap".
+- **Running up the bill (question 8):** set maximum instances on every function, and per-user limits on anything that
+  calls a paid API or sends email.
+- **Build pipeline (question 2):** deploy from CI with short-lived credentials (Workload Identity Federation) instead of
+  a service-account key file saved as a secret.
+- **Would we notice?** Turn on alerts for function errors and unusual usage, and look at them.
+
 ## Data without migrations
 Firestore has no schema and no migrations, so pattern 4 (stored data without a version) matters even more.
 - Put a `schemaVersion` field on documents whose shape may change.

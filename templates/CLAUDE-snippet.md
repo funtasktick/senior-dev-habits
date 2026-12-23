@@ -9,7 +9,7 @@
 1. **Failure:** what happens when this fails, and how do we find out? (no swallowed errors)
 2. **Data:** what happens to existing users' data, stored formats and settings? Upgrade path tested?
 3. **Undo:** how is it rolled back or turned off?
-4. **Exposure:** new permissions, data leaving the device or server, public endpoints, access rules, third parties, legal or store-policy changes, cost?
+4. **Exposure:** new permissions, data leaving the device or server, public endpoints, access rules, third parties, legal or store-policy changes, cost? How could someone misuse it, and how would we notice?
 5. **Reuse:** what existing code does this duplicate or could it use?
 6. **Tests:** how is it tested, and can the rule become an automatic check?
 7. **Devil's advocate:** the three strongest reasons this design is wrong, and the answer to each.

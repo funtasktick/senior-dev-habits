@@ -10,6 +10,21 @@ use these on top of the seven general patterns.
   deep links and receivers for input from other apps.
 - If the app doesn't need the internet, don't request the permission: it removes a whole class of risk.
 
+## Security questions on Android
+These go with [`security-questions.md`](https://github.com/funtasktick/senior-dev-habits/blob/main/skills/arch-review/security-questions.md). Links go to the mobile part of
+MITRE ATT&CK®.
+- **Harmful libraries** ([T1474.001](https://attack.mitre.org/techniques/T1474/001/)): every SDK runs with all of your
+  app's permissions. Pin versions, and consider Gradle dependency verification (`gradle/verification-metadata.xml`).
+- **Fake login screens over your app** ([T1417.002](https://attack.mitre.org/techniques/T1417/002/)): on password and
+  payment screens, ignore touches while another app covers yours (`filterTouchesWhenObscured`).
+- **Stolen login tokens** ([T1635.001](https://attack.mitre.org/techniques/T1635/001/)): another app can claim the same
+  custom link scheme. Use verified App Links (`https`) for sign-in, with PKCE.
+- **Private data stored by the app** ([T1409](https://attack.mitre.org/techniques/T1409/)): keep it in internal storage,
+  not shared storage, and don't log it.
+- **Screenshots and notifications** ([T1513](https://attack.mitre.org/techniques/T1513/),
+  [T1517](https://attack.mitre.org/techniques/T1517/)): use `FLAG_SECURE` on screens with secrets, and keep codes and
+  private details out of notification text.
+
 ## Data
 - Room: export schemas (`room.schemaLocation`), commit them, and test every migration with `MigrationTestHelper`
   (add the schema folder to the test assets in Gradle).
